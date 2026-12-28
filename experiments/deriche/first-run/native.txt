@@ -1,0 +1,22 @@
+Darwin 25.6.0 arm64
+gcc-16 (Homebrew GCC 16.1.0) 16.1.0
+-O2 -fno-inline, POLYBENCH_TIME, no CPU affinity
+Correctness: POLYBENCH_DUMP_ARRAYS, %.9g
+1x1 tile8 PASS: values=1 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+1x1 tile16 PASS: values=1 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+1x1 tile128 PASS: values=1 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+1x129 tile8 PASS: values=129 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+1x129 tile16 PASS: values=129 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+1x129 tile128 PASS: values=129 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+17x1 tile8 PASS: values=17 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+17x1 tile16 PASS: values=17 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+17x1 tile128 PASS: values=17 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+33x131 tile8 PASS: values=4323 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+33x131 tile16 PASS: values=4323 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+33x131 tile128 PASS: values=4323 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+32x32 tile8 PASS: values=1024 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+32x32 tile16 PASS: values=1024 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+32x32 tile128 PASS: values=1024 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+720x480 tile8 PASS: values=345600 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+720x480 tile16 PASS: values=345600 mismatches=0 max_abs=0 max_rel=0 worst_index=-1
+720x480 tile128 PASS: values=345600 mismatches=0 max_abs=0 max_rel=0 worst_index=-1

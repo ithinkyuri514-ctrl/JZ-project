@@ -18,7 +18,7 @@ bash experiments/run.sh   # 包含上述检查，并复现各模块的主要实�
 | Rotate 分块 | [实验记录](p2/rotate-lab/Rotate实验记录.md) · [手算和预测](p2/rotate-lab/predictions.md) · [分块实现](p2/rotate-lab/tiles.h) | 原始循环、固定块、自适应 A/B |
 | Rotate 逐行填充 | [实验记录](p2/rotate-lab/padding/README.md) · [预测](p2/rotate-lab/padding/predictions.md) · [源码](p2/rotate-lab/padding/padding.c) | 在相同 32×32 块上改变目标行距，分开比较核心和含复制的完整调用 |
 | Smooth | [实现](p2/smooth-lab/kernels.c) · [原始汇总](p2/smooth-lab/P2_Comparison_Results.txt) · [10 份原始 profile](p2/smooth-lab/profiles.tar.gz) | 原始 AoS、行指针 AoS、分通道 SoA |
-| Deriche | [原版](p2/polybench-c-4.2.1-beta/deriche_base.c) · [分块版](p2/polybench-c-4.2.1-beta/medley/deriche/deriche.c) · [原记录](p2/polybench-c-4.2.1-beta/DERICHE_WORK.md) | 原始列遍历与每次处理 128 列 |
+| Deriche | [原版](p2/polybench-c-4.2.1-beta/deriche_base.c) · [分块版](p2/polybench-c-4.2.1-beta/medley/deriche/deriche.c) · [原记录](p2/polybench-c-4.2.1-beta/DERICHE_WORK.md) · [手算、实测与复现](experiments/deriche/README.md) | 原始列遍历、默认 128 列分块及 8 / 16 列对照 |
 
 ### 如何检查最终接口
 
@@ -26,7 +26,7 @@ bash experiments/run.sh   # 包含上述检查，并复现各模块的主要实�
 
 [检查脚本](tests/check.sh) 只在编译 Smooth 对象时重命名其中两个 Rotate 占位符，链接实际 Rotate 实现和课程 Driver。使用 64 位构建，临时启用 clock.c 的 x86-64 分支，保留原始正确性检查。原 Driver 的指针对齐代码有 64 位编译警告。-t 跳过模板中的示例队名。另测 Smooth 的 16 个尺寸。
 
-Deriche 在 32×32 和 720×480 下以 9 位有效数字输出 float。比较脚本用 1e-5 相对容差和 1e-6 绝对容差，检查脚本同时核实输出数量。该阈值沿用原实验，报告需说明依据。比较时保留逐项误差和最大绝对误差。
+Deriche 在 32×32 和 720×480 下以 9 位有效数字输出 float。比较脚本用 1e-5 相对容差和 1e-6 绝对容差，检查脚本同时核实输出数量。[容差依据及边界检查](experiments/deriche/README.md#正确性与容差)列出逐项判据、错误计数和最大误差。
 
 ## 读数时注意
 
@@ -41,5 +41,6 @@ Deriche 在 32×32 和 720×480 下以 9 位有效数字输出 float。比较脚
 Rotate 来自组内分块与填充实验目录。Smooth 原始源码、测试、对照表和完整 Cachegrind 记录取自 Smooth 负责成员提供的 P2_Smooth_Complete.zip，未收录预编译程序。Deriche 沿用小组仓库已有实现。导入材料的提交人不代表各模块作者。编写、整理和核验过程使用了 AI 辅助，个人贡献及关键提示词由小组据实记录。
 
 - [ ] 完成 report.pdf，按课程要求列出首页贡献、各章作者、实际进度和关键决策、5–10 条真实提示词与验证过程、正文和可复查的数据来源。
-- [ ] 补齐 Deriche 纵向循环在两个尺寸的手算与实测对照、容差理由和各项事前预测的原始依据。保留探索和失败记录。
+- [x] 补齐 [Deriche 两种尺寸的纵向手算与实测对照、容差理由](experiments/deriche/README.md)和[新增块宽实验的事前预测](experiments/deriche/predictions.md)，保留探索结果与异常样本。
+- [ ] 核实各项早期预测的原始依据。Deriche 最初的 128 列实现仅有事后整理记录，若无更早材料，按探索实验披露。
 - [ ] 核定参考计时平台与报告主数据，更新汇报稿并检查最终提交目录。个人学号和签名只放在课程指定的提交渠道。

@@ -41,4 +41,4 @@ Config A 为 32 KiB、8 路 D1 和 8 MiB、16 路 LL。B 为 64 KiB、2 路 D1 �
 
 列递推只合计原版 [deriche_base.c 第 123–148 行](../p2/polybench-c-4.2.1-beta/deriche_base.c#L123-L148) 在 kernel_deriche 内的计数。对应原始文件为归档中的 profiles/deriche-32-32-base.cg 和 profiles/deriche-720-480-base.cg。32×32 的四个 float 数组共 16 KiB，进入纵向循环前已有横向遍历，不能把这两段列递推当作冷启动。720×480 的完整内核 D1 下降 81.08%，本机加速 1.12×。旧汇报的 1.29× 属于另一批次。小尺寸的计时精度有限。
 
-本表只提供复跑读数与取数范围。报告仍需给出原始手算、假设、误差解释和容差依据，并注明哪些材料来自探索阶段。
+[Deriche 补充记录](deriche/README.md)给出手算推导、原版和分块版的分段实测、误差解释与容差依据。新增块宽实验单独存档，未改动本次复跑数据。

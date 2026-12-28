@@ -4,16 +4,22 @@
 from __future__ import annotations
 
 import math
-import re
 import sys
 from pathlib import Path
 
 
-NUMBER = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
-
-
 def numbers(path: Path) -> list[float]:
-    return [float(token) for token in NUMBER.findall(path.read_text())]
+    text = path.read_text()
+    if "==BEGIN DUMP_ARRAYS==" in text:
+        lines = text.strip().splitlines()
+        if (lines[:2] != ["==BEGIN DUMP_ARRAYS==", "begin dump: imgOut"] or
+                lines[-2:] != ["end   dump: imgOut", "==END   DUMP_ARRAYS=="]):
+            raise ValueError(f"incomplete imgOut dump in {path}")
+        text = " ".join(lines[2:-2])
+    values = [float(token) for token in text.split()]
+    if not values or not all(map(math.isfinite, values)):
+        raise ValueError(f"empty or non-finite output in {path}")
+    return values
 
 
 def main() -> int:
@@ -23,8 +29,12 @@ def main() -> int:
 
     base_path = Path(sys.argv[1])
     opt_path = Path(sys.argv[2])
-    base = numbers(base_path)
-    opt = numbers(opt_path)
+    try:
+        base = numbers(base_path)
+        opt = numbers(opt_path)
+    except (OSError, ValueError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
 
     if len(base) != len(opt):
         print(f"FAIL: token count differs: {len(base)} vs {len(opt)}")
