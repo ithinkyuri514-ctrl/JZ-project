@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/experiments/replay.*/
+/p2/rotate-lab/padding/replay.*/
+/p2/rotate-lab/replay.*/
+/p2/smooth-lab/smooth_bench
+/p2/smooth-lab/smooth_test
+/p2/smooth-lab/cachegrind*.out*

@@ -1,0 +1,184 @@
+
+measure:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000401ab0 <naive_rotate>:
+  401ab0:	f3 0f 1e fa          	endbr64
+  401ab4:	41 89 fa             	mov    %edi,%r10d
+  401ab7:	85 ff                	test   %edi,%edi
+  401ab9:	7e 5d                	jle    401b18 <naive_rotate+0x68>
+  401abb:	8d 47 ff             	lea    -0x1(%rdi),%eax
+  401abe:	45 31 c9             	xor    %r9d,%r9d
+  401ac1:	0f af c7             	imul   %edi,%eax
+  401ac4:	48 98                	cltq
+  401ac6:	48 8d 04 40          	lea    (%rax,%rax,2),%rax
+  401aca:	4c 8d 04 42          	lea    (%rdx,%rax,2),%r8
+  401ace:	48 63 c7             	movslq %edi,%rax
+  401ad1:	48 8d 3c 40          	lea    (%rax,%rax,2),%rdi
+  401ad5:	48 01 ff             	add    %rdi,%rdi
+  401ad8:	48 01 fe             	add    %rdi,%rsi
+  401adb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  401ae0:	48 89 f0             	mov    %rsi,%rax
+  401ae3:	4c 89 c2             	mov    %r8,%rdx
+  401ae6:	48 29 f8             	sub    %rdi,%rax
+  401ae9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  401af0:	8b 08                	mov    (%rax),%ecx
+  401af2:	48 83 c0 06          	add    $0x6,%rax
+  401af6:	89 0a                	mov    %ecx,(%rdx)
+  401af8:	0f b7 48 fe          	movzwl -0x2(%rax),%ecx
+  401afc:	66 89 4a 04          	mov    %cx,0x4(%rdx)
+  401b00:	48 29 fa             	sub    %rdi,%rdx
+  401b03:	48 39 f0             	cmp    %rsi,%rax
+  401b06:	75 e8                	jne    401af0 <naive_rotate+0x40>
+  401b08:	41 83 c1 01          	add    $0x1,%r9d
+  401b0c:	49 83 c0 06          	add    $0x6,%r8
+  401b10:	48 01 fe             	add    %rdi,%rsi
+  401b13:	45 39 ca             	cmp    %r9d,%r10d
+  401b16:	75 c8                	jne    401ae0 <naive_rotate+0x30>
+  401b18:	c3                   	ret
+
+Disassembly of section .fini:
+
+measure:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000401770 <tiled>:
+  401770:	f3 0f 1e fa          	endbr64
+  401774:	41 57                	push   %r15
+  401776:	41 56                	push   %r14
+  401778:	41 55                	push   %r13
+  40177a:	41 89 fd             	mov    %edi,%r13d
+  40177d:	41 54                	push   %r12
+  40177f:	55                   	push   %rbp
+  401780:	53                   	push   %rbx
+  401781:	48 89 54 24 e0       	mov    %rdx,-0x20(%rsp)
+  401786:	89 4c 24 d4          	mov    %ecx,-0x2c(%rsp)
+  40178a:	85 ff                	test   %edi,%edi
+  40178c:	0f 8e 6b 01 00 00    	jle    4018fd <tiled+0x18d>
+  401792:	89 c8                	mov    %ecx,%eax
+  401794:	49 89 f6             	mov    %rsi,%r14
+  401797:	44 89 c7             	mov    %r8d,%edi
+  40179a:	c7 44 24 d0 00 00 00 	movl   $0x0,-0x30(%rsp)
+  4017a1:	00 
+  4017a2:	41 0f af c5          	imul   %r13d,%eax
+  4017a6:	4c 63 cf             	movslq %edi,%r9
+  4017a9:	31 d2                	xor    %edx,%edx
+  4017ab:	48 c7 44 24 c8 00 00 	movq   $0x0,-0x38(%rsp)
+  4017b2:	00 00 
+  4017b4:	45 0f af c5          	imul   %r13d,%r8d
+  4017b8:	89 44 24 c4          	mov    %eax,-0x3c(%rsp)
+  4017bc:	41 8d 45 ff          	lea    -0x1(%r13),%eax
+  4017c0:	41 0f af c5          	imul   %r13d,%eax
+  4017c4:	41 89 c3             	mov    %eax,%r11d
+  4017c7:	44 89 e8             	mov    %r13d,%eax
+  4017ca:	f7 d8                	neg    %eax
+  4017cc:	48 98                	cltq
+  4017ce:	48 8d 34 40          	lea    (%rax,%rax,2),%rsi
+  4017d2:	48 63 c1             	movslq %ecx,%rax
+  4017d5:	48 89 44 24 d8       	mov    %rax,-0x28(%rsp)
+  4017da:	48 01 f6             	add    %rsi,%rsi
+  4017dd:	41 89 d7             	mov    %edx,%r15d
+  4017e0:	44 89 5c 24 ec       	mov    %r11d,-0x14(%rsp)
+  4017e5:	01 fa                	add    %edi,%edx
+  4017e7:	44 89 44 24 f8       	mov    %r8d,-0x8(%rsp)
+  4017ec:	41 39 d5             	cmp    %edx,%r13d
+  4017ef:	41 89 d4             	mov    %edx,%r12d
+  4017f2:	4c 89 4c 24 f0       	mov    %r9,-0x10(%rsp)
+  4017f7:	45 0f 4e e5          	cmovle %r13d,%r12d
+  4017fb:	45 31 d2             	xor    %r10d,%r10d
+  4017fe:	31 c0                	xor    %eax,%eax
+  401800:	89 54 24 e8          	mov    %edx,-0x18(%rsp)
+  401804:	44 89 da             	mov    %r11d,%edx
+  401807:	89 7c 24 fc          	mov    %edi,-0x4(%rsp)
+  40180b:	44 89 ff             	mov    %r15d,%edi
+  40180e:	66 90                	xchg   %ax,%ax
+  401810:	8b 4c 24 d4          	mov    -0x2c(%rsp),%ecx
+  401814:	89 c3                	mov    %eax,%ebx
+  401816:	44 89 ed             	mov    %r13d,%ebp
+  401819:	01 c8                	add    %ecx,%eax
+  40181b:	44 39 e8             	cmp    %r13d,%eax
+  40181e:	0f 4e e8             	cmovle %eax,%ebp
+  401821:	44 39 e7             	cmp    %r12d,%edi
+  401824:	0f 8d 92 00 00 00    	jge    4018bc <tiled+0x14c>
+  40182a:	4c 8b 7c 24 c8       	mov    -0x38(%rsp),%r15
+  40182f:	48 63 ca             	movslq %edx,%rcx
+  401832:	89 44 24 bc          	mov    %eax,-0x44(%rsp)
+  401836:	41 89 f8             	mov    %edi,%r8d
+  401839:	89 54 24 c0          	mov    %edx,-0x40(%rsp)
+  40183d:	44 8b 4c 24 d0       	mov    -0x30(%rsp),%r9d
+  401842:	4c 01 f9             	add    %r15,%rcx
+  401845:	4c 8b 7c 24 e0       	mov    -0x20(%rsp),%r15
+  40184a:	48 8d 0c 49          	lea    (%rcx,%rcx,2),%rcx
+  40184e:	4d 8d 1c 4f          	lea    (%r15,%rcx,2),%r11
+  401852:	41 89 ef             	mov    %ebp,%r15d
+  401855:	41 29 df             	sub    %ebx,%r15d
+  401858:	4d 01 d7             	add    %r10,%r15
+  40185b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  401860:	39 dd                	cmp    %ebx,%ebp
+  401862:	7e 40                	jle    4018a4 <tiled+0x134>
+  401864:	49 63 d1             	movslq %r9d,%rdx
+  401867:	89 7c 24 b8          	mov    %edi,-0x48(%rsp)
+  40186b:	4a 8d 04 12          	lea    (%rdx,%r10,1),%rax
+  40186f:	4c 01 fa             	add    %r15,%rdx
+  401872:	48 8d 14 52          	lea    (%rdx,%rdx,2),%rdx
+  401876:	48 8d 04 40          	lea    (%rax,%rax,2),%rax
+  40187a:	49 8d 0c 56          	lea    (%r14,%rdx,2),%rcx
+  40187e:	49 8d 04 46          	lea    (%r14,%rax,2),%rax
+  401882:	4c 89 da             	mov    %r11,%rdx
+  401885:	0f 1f 00             	nopl   (%rax)
+  401888:	8b 38                	mov    (%rax),%edi
+  40188a:	48 83 c0 06          	add    $0x6,%rax
+  40188e:	89 3a                	mov    %edi,(%rdx)
+  401890:	0f b7 78 fe          	movzwl -0x2(%rax),%edi
+  401894:	66 89 7a 04          	mov    %di,0x4(%rdx)
+  401898:	48 01 f2             	add    %rsi,%rdx
+  40189b:	48 39 c8             	cmp    %rcx,%rax
+  40189e:	75 e8                	jne    401888 <tiled+0x118>
+  4018a0:	8b 7c 24 b8          	mov    -0x48(%rsp),%edi
+  4018a4:	41 83 c0 01          	add    $0x1,%r8d
+  4018a8:	49 83 c3 06          	add    $0x6,%r11
+  4018ac:	45 01 e9             	add    %r13d,%r9d
+  4018af:	45 39 e0             	cmp    %r12d,%r8d
+  4018b2:	75 ac                	jne    401860 <tiled+0xf0>
+  4018b4:	8b 44 24 bc          	mov    -0x44(%rsp),%eax
+  4018b8:	8b 54 24 c0          	mov    -0x40(%rsp),%edx
+  4018bc:	8b 5c 24 c4          	mov    -0x3c(%rsp),%ebx
+  4018c0:	29 da                	sub    %ebx,%edx
+  4018c2:	48 8b 5c 24 d8       	mov    -0x28(%rsp),%rbx
+  4018c7:	49 01 da             	add    %rbx,%r10
+  4018ca:	44 39 e8             	cmp    %r13d,%eax
+  4018cd:	0f 8c 3d ff ff ff    	jl     401810 <tiled+0xa0>
+  4018d3:	8b 54 24 e8          	mov    -0x18(%rsp),%edx
+  4018d7:	44 8b 44 24 f8       	mov    -0x8(%rsp),%r8d
+  4018dc:	4c 8b 4c 24 f0       	mov    -0x10(%rsp),%r9
+  4018e1:	44 01 44 24 d0       	add    %r8d,-0x30(%rsp)
+  4018e6:	4c 01 4c 24 c8       	add    %r9,-0x38(%rsp)
+  4018eb:	44 8b 5c 24 ec       	mov    -0x14(%rsp),%r11d
+  4018f0:	8b 7c 24 fc          	mov    -0x4(%rsp),%edi
+  4018f4:	41 39 d5             	cmp    %edx,%r13d
+  4018f7:	0f 8f e0 fe ff ff    	jg     4017dd <tiled+0x6d>
+  4018fd:	5b                   	pop    %rbx
+  4018fe:	5d                   	pop    %rbp
+  4018ff:	41 5c                	pop    %r12
+  401901:	41 5d                	pop    %r13
+  401903:	41 5e                	pop    %r14
+  401905:	41 5f                	pop    %r15
+  401907:	c3                   	ret
+
+Disassembly of section .fini:

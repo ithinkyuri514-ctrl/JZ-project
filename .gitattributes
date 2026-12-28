@@ -1,0 +1,15 @@
+# Keep Linux scripts executable on checkouts with core.autocrlf enabled.
+*.sh text eol=lf
+*.py text eol=lf
+*.h text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.inc text eol=lf
+*.md text eol=lf
+*.csv -text
+*.gz binary
+*.pdf binary
+# Keep the Smooth handoff byte-identical, including original line endings.
+p2/smooth-lab/** -text
+p2/rotate-lab/**/assembly.txt -text
+p2/rotate-lab/**/driver.txt -text

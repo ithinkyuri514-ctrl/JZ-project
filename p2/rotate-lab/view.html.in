@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotate 分块实验</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f1;color:#183131;font:16px/1.65 system-ui,"Microsoft YaHei";margin:0}main{max-width:1050px;margin:30px auto;padding:0 18px}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(23px,4vw,35px)}h2{font-size:19px}small,label{color:#435e5e}small{display:block;font-size:14px}select,button{font:inherit;color:inherit;border:1px solid #ccd9d7;border-radius:6px;background:white;padding:5px;cursor:pointer}select{margin:0 12px 8px 4px}section{background:white;border:1px solid #dce5e2;border-radius:13px;padding:18px;margin:13px 0}#grid{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr));gap:6px;text-align:center;align-items:center;font-variant-numeric:tabular-nums}button{font-weight:600;height:48px;padding:0;font-size:clamp(11px,2vw,16px);border:0}button.on{outline:3px solid #e28c2c;outline-offset:0}#info{font-size:17px}#bars div{height:12px;background:#17756e;border-radius:3px;margin:4px 0 9px}#bars div:last-child{background:#37527b}b{color:#045e5a}#config{margin:6px 0} @media(max-width:560px){section{padding:12px}main{padding:0 9px}#grid{gap:4px;grid-template-columns:25px repeat(4,minmax(0,1fr))}body{font-size:14px}#info{font-size:14px}}
+</style>
+<main><small>CS2202　/　P2　/　ROTATE</small><h1>哪种分块能减少缓存缺失？</h1>
+<label>配置<select id="cfg"><option>A</option><option>B</option></select></label>
+<label>图像边长<select id="dim"></select></label>
+<label>对比指标<select id="metric"><option value="m">Cachegrind D1 缺失次数</option><option value="p">模型预测 D1 缺失次数</option><option value="l">Cachegrind LL 数据缺失次数</option><option value="t">本机耗时（μs）</option></select></label>
+<small id="config"></small>
+<section><h2 id="head"></h2><p id="total"></p>
+<div id="grid"></div>
+<small>左侧为输出块高度 H，上方为宽度 W。深绿表示本表内较小的值，橙框表示当前选择。点击格子查看该方案。空格表示尺寸超出图片。</small></section>
+<section><h2 id="detail"></h2><div id="bars"></div><p id="info"></p></section>
+<small>数据取自首轮。D1 和 LL 由 Cachegrind 冷启动模拟。时间为本机同一台 Intel 处理器预热后的 9 轮中位数，切换配置不改变物理硬件。表格直接调用固定块内核，选择器另计。+64 表示 dst 整体后移 64 B，图像行距不变。</small>
+</main>
+<script>
+const [points,summary]=/*DATA*/;
+const el=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+el('dim').innerHTML=summary.filter(r=>r.cfg=='A').map(r=>'<option value="'+r.n+','+r.shift+'">'+r.n+(r.shift?' (+64)':'')+'</option>').join('');
+el('dim').value='512,0';
+function render(sel){
+ const c=el('cfg').value,[n,s]=el('dim').value.split(',').map(Number),k=el('metric').value;
+ const rows=points.filter(r=>r.c===c&&r.n===n&&r.s===s);
+ const meta=summary.find(r=>r.cfg===c&&r.n===n&&r.shift===s);
+ const base=rows[0],chosen=rows.find(r=>r.name===(sel||meta.plan))||base;
+ const min=Math.min(...rows.map(r=>r[k])),max=Math.max(...rows.map(r=>r[k]));
+ el('config').textContent=(c==='A'?'D1 32 KiB · 64 组 × 8 路 · LL 8 MiB / 16 路':'D1 64 KiB · 512 组 × 2 路 · LL 1 MiB / 16 路')+' · 每行缓存 64 B · 每像素 6 B';
+ el('head').textContent='模型选择 '+meta.plan+'　·　当前指标最低 '+rows.filter(r=>r[k]===min).map(r=>r.name).slice(0,1).join('')+(rows.filter(r=>r[k]===min).length>1?'（有并列）':'');
+ el('total').textContent='原始循环 '+fmt(base[k])+'　/　所选块 '+fmt(chosen[k])+'　/　最低值 '+fmt(min);
+ const grid=el('grid');grid.innerHTML='<small>H↓</small>'+[8,16,32,64].map(w=>'<b>'+w+'</b>').join('');
+ for(const h of [4,8,16,24,32,64]){
+  grid.insertAdjacentHTML('beforeend','<b>'+h+'</b>');
+  for(const w of [8,16,32,64]){
+   const r=rows.find(t=>t.h===h&&t.w===w);
+   if(!r){grid.insertAdjacentHTML('beforeend','<span>—</span>');continue}
+   const a=Math.pow((r[k]-min)/(max-min||1),0.4),btn=document.createElement('button');
+   btn.textContent=fmt(r[k]);btn.style.background='hsl(170 48% '+(26+69*a)+'%)';btn.style.color=a<0.42?'white':'#102f30';
+   btn.onclick=()=>render(r.name);btn.title=h+' × '+w;if(r===chosen)btn.className='on';grid.append(btn);
+  }
+ }
+ const r=chosen, hi=Math.max(r.solo,r.shared,r.wr);
+ el('detail').textContent=r.name+'　|　src 加入后，dst 多了多少写缺失？';
+ el('bars').innerHTML=[['模型只写 dst',r.solo],['模型同时读 src 和写 dst',r.shared],['Cachegrind 内核写缺失（含栈）',r.wr]].map(([label,x])=>label+'　<b>'+fmt(x)+'</b><div style="width:'+100*x/hi+'%"></div>').join('');
+ el('info').innerHTML='模型中的写缺失变化为 <b>'+fmt(r.shared-r.solo)+'</b> 次。Cachegrind 还记录了 '+fmt(r.rd)+' 次读缺失，合计 <b>'+fmt(r.m)+'</b> 次 D1 缺失。固定块在本机耗时 '+fmt(r.t)+' μs，原始循环耗时 '+fmt(base.t)+' μs。';
+}
+for(const id of ['cfg','dim','metric'])el(id).onchange=()=>render();render();
+</script></html>

@@ -1,0 +1,15 @@
+252 cases passed (pixels, source, guards, core32 padding)
+Memcheck passed core32 33 offset=2
+Memcheck passed api0 33 offset=2
+Memcheck passed api32 33 offset=2
+Memcheck passed core32 511 offset=2
+Memcheck passed api0 511 offset=2
+Memcheck passed api32 511 offset=2
+70 cold profiles checked; 315 timings checked
+A 512 naive 24578 270340 294918 49157 562.47414
+A 512 direct16 26233 24581 50814 49158 111.86657
+A 512 direct32 25137 43312 68449 49158 140.513
+A 512 core0 25137 43312 68449 49158 139.571
+A 512 core32 24593 24581 49174 49158 126.95571
+A 512 api0 49900 67949 117849 73842 456.56243
+A 512 api32 49318 49209 98527 73842 457.90814

@@ -1,0 +1,9 @@
+Rotate: Version = rotate: adaptive A:
+Dim		64	128	256	512	1024	Mean
+Your CPEs	1.4	1.3	1.4	1.4	1.7
+Baseline CPEs	14.7	40.1	46.4	65.9	94.5
+Speedup		10.9	30.0	33.9	47.0	54.3	30.9
+
+Summary of Your Best Scores:
+  Rotate: 30.9 (rotate: adaptive A)
+  Smooth: 0.0 ((null))
